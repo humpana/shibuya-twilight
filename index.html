@@ -1,0 +1,138 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141328"><meta name="apple-mobile-web-app-capable" content="yes"><title>渋谷トワイライト　ハチ公の散歩</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#12112a;color:#fff;font:14px system-ui;overflow:hidden;touch-action:none}
+#view,main,#loading,#menu{position:fixed;inset:0;width:100%;height:100%}
+main{pointer-events:none;background:linear-gradient(#11092866,transparent 22%,transparent 72%,#0e091974);padding:clamp(15px,3vw,45px);display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 2px 8px #160e27}
+header,footer,button,#loading,#menu,nav{display:flex;align-items:center;gap:12px}
+header div:nth-child(2){flex:1}
+#sun{width:33px;height:33px;border-radius:50%;background:linear-gradient(#ffdc97,#ff7565);mask:linear-gradient(black 56%,transparent 56% 61%,black 61% 72%,transparent 72% 78%,black 78% 86%,transparent 86% 92%,black 92%)}
+h1{font:600 clamp(16px,1.7vw,25px) serif;letter-spacing:.1em;margin:0}small{display:block;letter-spacing:.28em;font-size:9px;margin-top:5px}
+button{border-radius:30px;background:#15142c88;border:1px solid #ffffff66;color:white;pointer-events:auto;cursor:pointer;justify-content:center;font:inherit;padding:11px;touch-action:none}
+button:hover,button.active{background:#ffbd85;color:#201630}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#map{width:clamp(120px,13vw,184px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff95;box-shadow:0 4px 18px #100c2944;display:block}
+footer{align-items:flex-end;justify-content:space-between}#where{display:block;text-align:center;margin-top:9px;letter-spacing:.1em;font-size:12px}
+nav{padding:10px 17px;border-radius:28px;background:#10102799;font-size:12px;gap:9px}kbd{padding:3px 7px;border:1px solid #ffffff70;border-radius:5px;font:12px system-ui}
+#loading,#menu{justify-content:center;background:#111129a8;backdrop-filter:blur(9px);letter-spacing:.12em}
+#loading{background:#141328}#menu[hidden],#loading[hidden]{display:none}
+article{width:min(420px,92vw);max-height:92dvh;overflow:auto;touch-action:pan-y;border:1px solid #ffffff42;padding:24px;border-radius:23px;background:#1a182ddd;line-height:1.9;font-size:13px}
+article button{width:100%;margin-top:12px}#resume{background:#ffbf85;color:#211731;font-weight:600}
+h2{font-family:serif;margin:0}pre{white-space:pre-wrap;font-size:10px}details{font-size:11px;color:#d7cfe1}
+#stick,#dash{display:none}#hint{position:absolute;top:19%;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap}
+@media(pointer:coarse),(max-width:720px){
+ nav{display:none}#stick,#dash{display:grid;place-items:center;position:absolute;bottom:max(6%,env(safe-area-inset-bottom));width:106px;height:106px;background:#17153055;border:1px solid #ffffff99;border-radius:50%;pointer-events:auto;left:6%;touch-action:none}
+ #stick i{width:42px;height:42px;border-radius:50%;background:#fff9}
+ #dash{left:auto;right:7%;width:66px;height:66px;bottom:9%}#dash.active{background:#ffbd85}
+ footer{position:absolute;left:5%;top:80px}#map{width:88px}#where{font-size:10px}header{gap:6px}header button{padding:8px}#sun{width:24px;height:24px}small{font-size:7px}
+}
+@media(max-height:420px){footer{top:64px}#map{width:64px}#where{display:none}#stick{width:88px;height:88px}}
+#hint:not(:empty){background:#151329be;padding:8px 15px;border-radius:22px;border:1px solid #ffcd9b55}
+#jump,#drop{display:none}
+@media(pointer:coarse),(max-width:720px){
+ #hint{top:17%;bottom:auto;font-size:11px}
+ #jump,#drop,#dash{display:flex;position:absolute;left:auto;right:5%;bottom:6%;font-size:12px;width:70px;height:70px;border-radius:50%;padding:0}
+ #jump{border-color:#ffcca3;background:#8b492eb5}
+ #dash,#drop{height:49px;width:49px;right:calc(5% + 78px)}
+ #drop{bottom:calc(6% + 60px);right:calc(5% + 59px)}
+ #dash.active{background:#ffbd85}
+}
+@media(max-width:380px){h1{font-size:14px}#hint{top:23%;left:62%;font-size:10px}}
+@media(max-height:480px){#hint{top:auto;bottom:7%;font-size:10px}}
+#jump[hidden]{display:none}
+@media(max-width:540px){#hint{top:auto;bottom:26%;left:50%;font-size:11px}}
+@media(max-width:540px) and (max-height:500px){#hint{bottom:5%;font-size:10px}}
+#travel{background:#1c192fef;color:#fff;border:1px solid #ffffff46;border-radius:24px;padding:22px;width:min(406px,92vw);max-height:92dvh;overflow:auto;touch-action:pan-y;box-shadow:0 20px 80px #0e091977}
+#travel::backdrop{background:#100c235e;backdrop-filter:blur(6px)}
+#travel h2{font-size:20px;line-height:1.45;margin:0 0 14px}
+#travel p{color:#e2d7dc;font-size:12px;margin:14px 0 0}
+#travel section{display:grid;gap:5px}
+#travel button{justify-content:space-between;padding:9px 15px;border-radius:11px;background:#ffffff09;border:1px solid #ffffff29;font-size:14px;touch-action:pan-y}
+#travel button:hover{border-color:#ffbc8d;color:#fff}
+#travel button:focus{background:#ffbe89;color:#21172d;outline:none;font-weight:650}
+#travel span{font-size:11px;border:1px solid currentColor;padding:1px 8px;border-radius:12px}
+@media(max-height:600px){#travel{padding:13px}#travel button{padding:6px 10px}#travel h2{font-size:17px}}
+#ride{position:absolute;top:26%;left:50%;transform:translateX(-50%);border-color:#ffc78c;background:#271d32ee;color:#ffdfa9;font-weight:650;padding:10px 20px;white-space:nowrap}
+#ride[hidden],.passenger #jump,.passenger #drop,.passenger #dash{display:none}
+@media(max-width:540px){#ride{top:auto;bottom:34%}}
+@media(pointer:coarse),(max-width:720px){
+ body{overscroll-behavior:none;-webkit-touch-callout:none}
+ main{--l:max(14px,env(safe-area-inset-left));--r:max(14px,env(safe-area-inset-right));--b:max(15px,env(safe-area-inset-bottom));padding:max(9px,env(safe-area-inset-top)) var(--r) var(--b) var(--l)}
+ header{gap:4px}header button{width:42px;height:42px;flex:none}h1{white-space:nowrap;font-size:15px;letter-spacing:.04em}
+ #stick{left:calc(var(--l) + 7px);bottom:var(--b)}
+ #jump{right:var(--r);bottom:var(--b)}
+ #dash{right:calc(var(--r) + 78px);bottom:var(--b)}
+ #drop{right:calc(var(--r) + 59px);bottom:calc(var(--b) + 58px)}
+ footer{left:var(--l);top:calc(max(9px,env(safe-area-inset-top)) + 52px)}
+ #ride{min-height:44px}
+ #travel button,#menu button{min-height:44px;touch-action:pan-y}
+ article,#travel{max-height:calc(96dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ article{position:relative}#resume{position:sticky;bottom:0}
+}
+@media(max-width:380px){#sun,small{display:none}h1{font-size:14px}}
+@media(max-height:480px) and (pointer:coarse){
+ #hint{bottom:auto;top:56px;left:50%}
+ #ride{top:auto;bottom:max(10px,env(safe-area-inset-bottom))}
+ #travel section{grid-template-columns:1fr 1fr}#travel{width:min(610px,84vw)}
+}
+article a{color:#ffcb93}article li{margin:8px 0;overflow-wrap:anywhere}</style>
+<canvas id="view"></canvas>
+<main><header><div id="sun"></div><div><h1>渋谷トワイライト</h1><small>SHIBUYA TWILIGHT</small></div>
+<button id="portrait" aria-label="ハチ公を近くで見る" title="ハチ公を近くで見る（V）"></button><button id="home" aria-label="移動先を選ぶ" title="移動先を選ぶ"></button><button id="sound" aria-label="音を出す"></button><button id="pause" aria-label="一時停止・操作方法"></button></header>
+<div id="hint"></div><button id="ride" hidden></button>
+<footer><div><canvas id="map" width="360" height="360"></canvas><strong id="where"></strong></div><nav></nav></footer>
+<div id="stick"><i></i></div><button id="jump">ジャンプ</button><button id="drop">離す</button><button id="dash">走る</button></main>
+<dialog id="travel" aria-labelledby="destination"><h2 id="destination"></h2><section></section><p></p></dialog>
+<div id="menu" hidden><article><h2>ひと休み</h2>
+<p>左パッドで歩き、背景をなぞって見回します。「走る」でダッシュを切り替え、「ジャンプ」の後に「滑空」をタップ。家のマークから駅を選び、ホームで「乗車する」を押すと、車内も歩けます。</p>
+<p>WASD・矢印で移動、Shiftで走ります。ドラッグかQ・Eで視点を回し、ホイールで距離を調整できます。Rか家のマークで移動先を選べます。立ち止まってカメラボタンかVでハチ公を近くから見られます。左右ドラッグで回転、移動で戻ります。</p>
+<p>壁に向かって進むと自動でつかまります。上で登り、左右で横移動、入力を離すとその場で待機。上まで登ったら一度入力を離してください。</p>
+<p>Spaceでジャンプ、空中でもう一度押すと滑空します。壁では上へ跳び、下入力と同時に押すと壁を蹴ります。Cで壁を離すか翼を閉じます。</p>
+<p>DualSense は左スティックで移動、右で視点、□でダッシュ、×でジャンプ・壁を跳び上がる、空中で△で滑空、○で壁を離す・翼を閉じる。Create（セレクト）で移動先を選び、確認画面で「移動する」を選ぶと移動します。Options または Esc で一時停止・再開。</p>
+<p>渋谷駅のホームでL1・Fまたは乗車ボタン。列車が来ると自動で乗り、次のホームで降ります。乗車中は同じボタンで車内・車外を切り替えられます。</p>
+<details><summary>交差点の実写素材・撮影者</summary><p>Wikimedia Commonsの写真を壁面ごとに切り出し、遠近補正・縮尺調整・夕景の色調補正を施しました。加工した写真素材は <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> で提供します。</p><ol><li>Kakidai · <a href="https://commons.wikimedia.org/wiki/File:2025_Shibuya_Crossing.jpg" target="_blank" rel="noopener">2025 Shibuya Crossing.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Kakidai · <a href="https://commons.wikimedia.org/wiki/File:2024_Shibuya_Crossing.jpg" target="_blank" rel="noopener">2024 Shibuya Crossing.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Joli Rumi · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_crossing_at_night%2C_Tokyo%2C_Japan.jpg" target="_blank" rel="noopener">Shibuya crossing at night, Tokyo, Japan.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:MAGNET_by_SHIBUYA_109_2026%E5%B9%B42%E6%9C%8827%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202602272115_IMG_2369.jpg" target="_blank" rel="noopener">MAGNET by SHIBUYA 109 2026年2月27日の渋谷 202602272115 IMG 2369.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Another Believer · <a href="https://commons.wikimedia.org/wiki/File:Magnet_by_Shibuya_109_in_Shibuya_Crossing_in_Tokyo%2C_2019_-_784.jpg" target="_blank" rel="noopener">Magnet by Shibuya 109 in Shibuya Crossing in Tokyo, 2019 - 784.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Jeffrey Hayes (zoso8203) · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_(54222657891).jpg" target="_blank" rel="noopener">Shibuya (54222657891).jpg</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Jeffrey Hayes (zoso8203) · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_(54222658836).jpg" target="_blank" rel="noopener">Shibuya (54222658836).jpg</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Asanagi · <a href="https://commons.wikimedia.org/wiki/File:Dogenzaka-shita_Crossing_2020-04-19.jpg" target="_blank" rel="noopener">Dogenzaka-shita Crossing 2020-04-19.jpg</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></li><li>交通アキ② · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Center_Street_Front.jpg" target="_blank" rel="noopener">Shibuya Center Street Front.jpg</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Dick Thomas Johnson · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Center_Gai_(53331274880).jpg" target="_blank" rel="noopener">Shibuya Center Gai (53331274880).jpg</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97_2026%E5%B9%B46%E6%9C%8815%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202606152004_IMG_1356.jpg" target="_blank" rel="noopener">渋谷センター街 2026年6月15日の渋谷 202606152004 IMG 1356.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E5%A3%B1%E8%A7%92%E5%AE%B6%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97%E5%BA%97_2025%E5%B9%B49%E6%9C%8827%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202509271912_IMG_3507.jpg" target="_blank" rel="noopener">壱角家渋谷センター街店 2025年9月27日の渋谷 202509271912 IMG 3507.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:Gotcha%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97%E5%BA%97_2026%E5%B9%B42%E6%9C%8827%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202602271552_IMG_2357.jpg" target="_blank" rel="noopener">Gotcha渋谷センター街店 2026年2月27日の渋谷 202602271552 IMG 2357.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%84_2026%E5%B9%B47%E6%9C%888%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202607081340_IMG_8021.jpg" target="_blank" rel="noopener">渋谷センタースイーツ 2026年7月8日の渋谷 202607081340 IMG 8021.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97_2026%E5%B9%B410%E6%9C%8819%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202610192207_IMG_3372.jpg" target="_blank" rel="noopener">渋谷センター街 2026年10月19日の渋谷 202610192207 IMG 3372.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97_2026%E5%B9%B410%E6%9C%8819%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202610192207_IMG_3374.jpg" target="_blank" rel="noopener">渋谷センター街 2026年10月19日の渋谷 202610192207 IMG 3374.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97_2026%E5%B9%B410%E6%9C%8819%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202610192208_IMG_3375.jpg" target="_blank" rel="noopener">渋谷センター街 2026年10月19日の渋谷 202610192208 IMG 3375.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E4%BC%8D%E7%A6%8F%E8%BB%92%E6%B8%8B%E8%B0%B7%E5%BA%97_2025%E5%B9%B47%E6%9C%8811%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202507111718_IMG_3564.jpg" target="_blank" rel="noopener">伍福軒渋谷店 2025年7月11日の渋谷 202507111718 IMG 3564.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:THE_SMASH_SCRAMBLE_2025%E5%B9%B42%E6%9C%885%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202502051053_IMG_5068.jpg" target="_blank" rel="noopener">THE SMASH SCRAMBLE 2025年2月5日の渋谷 202502051053 IMG 5068.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E4%B8%8B%E4%B8%80%E5%93%81%E6%B8%8B%E8%B0%B7%E5%BA%97_2024%E5%B9%B411%E6%9C%886%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202411061523_IMG_7707.jpg" target="_blank" rel="noopener">天下一品渋谷店 2024年11月6日の渋谷 202411061523 IMG 7707.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97_2025%E5%B9%B410%E6%9C%8817%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202510172012_IMG_7905.jpg" target="_blank" rel="noopener">渋谷センター街 2025年10月17日の渋谷 202510172012 IMG 7905.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Syced · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_between_Center-gai_and_Abema_18.jpg" target="_blank" rel="noopener">Shibuya between Center-gai and Abema 18.jpg</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></li><li>Kakidai · <a href="https://commons.wikimedia.org/wiki/File:2019_Shibuya_Scramble_Square_3.jpg" target="_blank" rel="noopener">2019 Shibuya Scramble Square 3.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Project Kei · <a href="https://commons.wikimedia.org/wiki/File:Shibuta_Hikarie_overlooking_from_SHIBUYA_SKY.jpg" target="_blank" rel="noopener">Shibuta Hikarie overlooking from SHIBUYA SKY.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Momotarou2012 · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_HIKARIE_2012-11.jpg" target="_blank" rel="noopener">Shibuya HIKARIE 2012-11.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>江戸村のとくぞう · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Stream-1.jpg" target="_blank" rel="noopener">Shibuya Stream-1.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Project Kei · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Stream_overlooking_from_SHIBUYA_SKY.jpg" target="_blank" rel="noopener">Shibuya Stream overlooking from SHIBUYA SKY.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>かなえゆうじん · <a href="https://commons.wikimedia.org/wiki/File:%E6%B8%8B%E8%B0%B7%E9%A7%85%E5%85%A8%E6%99%AF2025.jpg" target="_blank" rel="noopener">渋谷駅全景2025.jpg</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></li><li>Wikihiroo00 · <a href="https://commons.wikimedia.org/wiki/File:Tokyu_Plaza_Shibuya_2020.jpg" target="_blank" rel="noopener">Tokyu Plaza Shibuya 2020.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Harani0403 · <a href="https://commons.wikimedia.org/wiki/File:Cerulean_Tower_2012_Tokyo.JPG" target="_blank" rel="noopener">Cerulean Tower 2012 Tokyo.JPG</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E9%81%93%E7%8E%84%E5%9D%82_2024%E5%B9%B410%E6%9C%8820%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202410201205_IMG_4510.jpg" target="_blank" rel="noopener">道玄坂 2024年10月20日の渋谷 202410201205 IMG 4510.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>ウィ貴公子 · <a href="https://commons.wikimedia.org/wiki/File:%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97_2026%E5%B9%B46%E6%9C%8814%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202606141655_IMG_1132.jpg" target="_blank" rel="noopener">渋谷センター街 2026年6月14日の渋谷 202606141655 IMG 1132.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Wpcpey · <a href="https://commons.wikimedia.org/wiki/File:Genki_Sushi_in_Shibuya_201506.jpg" target="_blank" rel="noopener">Genki Sushi in Shibuya 201506.jpg</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Sylvain Kalache · <a href="https://commons.wikimedia.org/wiki/File:D%C5%8Dtonbori_Kamukura_(29204179800).jpg" target="_blank" rel="noopener">Dōtonbori Kamukura (29204179800).jpg</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Julioprodriguez · <a href="https://commons.wikimedia.org/wiki/File:Bershka_shibuya_tokyo.jpg" target="_blank" rel="noopener">Bershka shibuya tokyo.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>しんぎんぐきゃっと · <a href="https://commons.wikimedia.org/wiki/File:HANDS_Shibuya_2023.jpg" target="_blank" rel="noopener">HANDS Shibuya 2023.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Tighten up! · <a href="https://commons.wikimedia.org/wiki/File:%E4%BA%BA%E9%96%93%E9%96%A2%E4%BF%82_cafe_de_copain_%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%AE%87%E7%94%B0%E5%B7%9D%E7%94%BA_Sep_9%2C_2007.jpg" target="_blank" rel="noopener">人間関係 cafe de copain 渋谷区宇田川町 Sep 9, 2007.jpg</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li><li>m-louis .® · <a href="https://commons.wikimedia.org/wiki/File:%E5%85%83%E7%A5%96%E4%BB%B2%E5%B1%8B%E3%82%80%E3%81%92%E3%82%93%E5%A0%82_(52770600234).jpg" target="_blank" rel="noopener">元祖仲屋むげん堂 (52770600234).jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li>Romain Guy · <a href="https://commons.wikimedia.org/wiki/File:Night_street_in_Udagawach%C5%8D%2C_Tokyo_(53335292514).jpg" target="_blank" rel="noopener">Night street in Udagawachō, Tokyo (53335292514).jpg</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></li><li>Stephen Kelly · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Street_Scene_(53416817558).jpg" target="_blank" rel="noopener">Shibuya Street Scene (53416817558).jpg</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Dick Thomas Johnson · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Center_Gai_(53331274910).jpg" target="_blank" rel="noopener">Shibuya Center Gai (53331274910).jpg</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Dick Thomas Johnson · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Center_Gai_(53333341526).jpg" target="_blank" rel="noopener">Shibuya Center Gai (53333341526).jpg</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Akonnchiroll · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Sakura_Stage.jpg" target="_blank" rel="noopener">Shibuya Sakura Stage.jpg</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></li><li>Syced · <a href="https://commons.wikimedia.org/wiki/File:%E6%B8%8B%E8%B0%B7%E6%A1%9C%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8.jpg" target="_blank" rel="noopener">渋谷桜ステージ.jpg</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></li><li>江戸村のとくぞう · <a href="https://commons.wikimedia.org/wiki/File:Tokyu_Plaza_Shibuya_200124a.jpg" target="_blank" rel="noopener">Tokyu Plaza Shibuya 200124a.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>江戸村のとくぞう · <a href="https://commons.wikimedia.org/wiki/File:Tokyu_Plaza_Shibuya_200124b.jpg" target="_blank" rel="noopener">Tokyu Plaza Shibuya 200124b.jpg</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Syced · <a href="https://commons.wikimedia.org/wiki/File:FUKURAS_and_evening_sky.jpg" target="_blank" rel="noopener">FUKURAS and evening sky.jpg</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></li><li>Syced · <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Sakura_Stage%2C_day_after_official_open_25.jpg" target="_blank" rel="noopener">Shibuya Sakura Stage, day after official open 25.jpg</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></li></ol></details><details><summary>作品情報</summary><a href="https://www.geospatial.jp/ckan/dataset/plateau-13113-shibuya-ku-2025">国土交通省 Project PLATEAU</a>「3D都市モデル（東京都渋谷区）2025年度」の建物・道路を加工。交差点から半径450mを立体的に再構成。交差点・センター街・109周辺・高層ビルの一部に撮影年代の異なる実写を使用。その他の外壁・照明は創作です。<pre>The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+MIT License
+
+Copyright (c) 2018 Garrett Johnson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+<button id="resume">散歩を続ける</button><button id="restart">移動先を選ぶ</button></article></div>
+<div id="loading">ハチ公と渋谷を散歩する準備中…</div>
+<script src="./walk-4d59af5fe5c2.js"></script></html>
