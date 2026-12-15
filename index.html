@@ -51,9 +51,9 @@ h2{font-family:serif;margin:0}pre{white-space:pre-wrap;font-size:10px}details{fo
 #travel button:focus{background:#ffbe89;color:#21172d;outline:none;font-weight:650}
 #travel span{font-size:11px;border:1px solid currentColor;padding:1px 8px;border-radius:12px}
 @media(max-height:600px){#travel{padding:13px}#travel button{padding:6px 10px}#travel h2{font-size:17px}}
-#ride{position:absolute;top:26%;left:50%;transform:translateX(-50%);border-color:#ffc78c;background:#271d32ee;color:#ffdfa9;font-weight:650;padding:10px 20px;white-space:nowrap}
-#ride[hidden],.passenger #jump,.passenger #drop,.passenger #dash{display:none}
-@media(max-width:540px){#ride{top:auto;bottom:34%}}
+#ride,#square{position:absolute;top:26%;left:50%;transform:translateX(-50%);border-color:#ffc78c;background:#271d32ee;color:#ffdfa9;font-weight:650;padding:10px 20px;white-space:nowrap}
+#square[hidden],#ride[hidden],.passenger #jump,.passenger #drop,.passenger #dash{display:none}
+@media(max-width:540px){#ride,#square{top:auto;bottom:34%}}
 @media(pointer:coarse),(max-width:720px){
  body{overscroll-behavior:none;-webkit-touch-callout:none}
  main{--l:max(14px,env(safe-area-inset-left));--r:max(14px,env(safe-area-inset-right));--b:max(15px,env(safe-area-inset-bottom));padding:max(9px,env(safe-area-inset-top)) var(--r) var(--b) var(--l)}
@@ -63,7 +63,7 @@ h2{font-family:serif;margin:0}pre{white-space:pre-wrap;font-size:10px}details{fo
  #dash{right:calc(var(--r) + 78px);bottom:var(--b)}
  #drop{right:calc(var(--r) + 59px);bottom:calc(var(--b) + 58px)}
  footer{left:var(--l);top:calc(max(9px,env(safe-area-inset-top)) + 52px)}
- #ride{min-height:44px}
+ #ride,#square{min-height:44px}
  #travel button,#menu button{min-height:44px;touch-action:pan-y}
  article,#travel{max-height:calc(96dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
  article{position:relative}#resume{position:sticky;bottom:0}
@@ -71,18 +71,31 @@ h2{font-family:serif;margin:0}pre{white-space:pre-wrap;font-size:10px}details{fo
 @media(max-width:380px){#sun,small{display:none}h1{font-size:14px}}
 @media(max-height:480px) and (pointer:coarse){
  #hint{bottom:auto;top:56px;left:50%}
- #ride{top:auto;bottom:max(10px,env(safe-area-inset-bottom))}
+ #ride,#square{top:auto;bottom:max(10px,env(safe-area-inset-bottom))}
  #travel section{grid-template-columns:1fr 1fr}#travel{width:min(610px,84vw)}
 }
+#travel.lift{width:min(630px,94vw);overscroll-behavior:contain}
+#travel.lift section{grid-template-columns:repeat(2,minmax(0,1fr))}
+#travel.lift h2{font-size:16px}
+#travel.lift button{min-height:44px;font-size:13px;text-align:left}
+#travel.lift button:nth-child(-n+3){border-color:#f8be86}
+#travel.lift span{flex:none}
+@media(max-width:590px){#travel.lift section{grid-template-columns:1fr}#travel.lift{padding:14px}}
+.indoor #drop{display:none}
+@media(min-width:541px) and (min-height:481px){.indoor #square{top:16%;left:auto;right:3%;transform:none}}
+.indoor #where{white-space:normal}
+.indoor #where{max-width:150px}
+@media(max-width:540px){.indoor #where{max-width:105px}.indoor #square{bottom:auto;top:13%;left:65%}}
 article a{color:#ffcb93}article li{margin:8px 0;overflow-wrap:anywhere}</style>
 <canvas id="view"></canvas>
 <main><header><div id="sun"></div><div><h1>渋谷トワイライト</h1><small>SHIBUYA TWILIGHT</small></div>
 <button id="portrait" aria-label="ハチ公を近くで見る" title="ハチ公を近くで見る（V）"></button><button id="home" aria-label="移動先を選ぶ" title="移動先を選ぶ"></button><button id="sound" aria-label="音を出す"></button><button id="pause" aria-label="一時停止・操作方法"></button></header>
-<div id="hint"></div><button id="ride" hidden></button>
+<div id="hint"></div><button id="square" hidden></button><button id="ride" hidden></button>
 <footer><div><canvas id="map" width="360" height="360"></canvas><strong id="where"></strong></div><nav></nav></footer>
 <div id="stick"><i></i></div><button id="jump">ジャンプ</button><button id="drop">離す</button><button id="dash">走る</button></main>
 <dialog id="travel" aria-labelledby="destination"><h2 id="destination"></h2><section></section><p></p></dialog>
 <div id="menu" hidden><article><h2>ひと休み</h2>
+<p>家のマークから「スクランブルスクエア 入口」へ。入口と屋上ではL1・Fまたは画面のボタンで入館。館内では同じ操作で階を選べます。館内はゲーム用の創作です。</p>
 <p>左パッドで歩き、背景をなぞって見回します。「走る」でダッシュを切り替え、「ジャンプ」の後に「滑空」をタップ。家のマークから駅を選び、ホームで「乗車する」を押すと、車内も歩けます。</p>
 <p>WASD・矢印で移動、Shiftで走ります。ドラッグかQ・Eで視点を回し、ホイールで距離を調整できます。Rか家のマークで移動先を選べます。立ち止まってカメラボタンかVでハチ公を近くから見られます。左右ドラッグで回転、移動で戻ります。</p>
 <p>壁に向かって進むと自動でつかまります。上で登り、左右で横移動、入力を離すとその場で待機。上まで登ったら一度入力を離してください。</p>
@@ -135,4 +148,4 @@ SOFTWARE.
 </pre></details>
 <button id="resume">散歩を続ける</button><button id="restart">移動先を選ぶ</button></article></div>
 <div id="loading">ハチ公と渋谷を散歩する準備中…</div>
-<script src="./walk-4d59af5fe5c2.js"></script></html>
+<script src="./walk-c6281ada4937.js"></script></html>
